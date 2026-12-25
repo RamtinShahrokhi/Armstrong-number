@@ -19,6 +19,9 @@ int onebyone (int num ){
 
 }
 int isArmstrong(int s , int e, int (*count)(int)) {
+    FILE *fptr ;
+    fptr = fopen ("Armstrong.txt","w");
+    
     for ( s ;s < e ; s++ ){
         int sabet = s;
         int digit = count(s);
@@ -34,13 +37,17 @@ int isArmstrong(int s , int e, int (*count)(int)) {
         }
         if (sum == s){
             printf("%d\n",s);
+            fprintf(fptr,"%d\n",s);
         }
     }
     printf("\n");
+    
+    fclose(fptr);
 
 
 }
-int main(){
+int main(){\
+    
     int start ;
     printf("Enter the end number");
     scanf("%d",&end);
